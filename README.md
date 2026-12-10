@@ -1,7 +1,7 @@
 # lume-fbpic
 
 A [LUME](https://github.com/lume-science) model for fbpic plasma-accelerator simulations, wrapping
-[`inversion_fbpic`](../lpa/Simulation_FBPIC): laser-driven (LWFA), beam-driven (PWFA), or a beam
+[`inversion_fbpic`](https://github.com/Inversion-Semiconductor/inversion-genesis-mission/tree/main/lpa/Simulation_FBPIC): laser-driven (LWFA), beam-driven (PWFA), or a beam
 through external fields. With it you can:
 
 - **run** an fbpic simulation through `get()` / `set()`, with the config's fields as inputs and the
@@ -11,10 +11,18 @@ through external fields. With it you can:
 ## Install
 
 ```bash
-pip install -e ../lpa/Simulation_FBPIC      # inversion_fbpic, which this package wraps
-pip install -e .                            # lume_fbpic
-pip install -e .[dev]                       # also pytest and pytest-mock
+pip install -e .                          # lume_fbpic, with inversion_fbpic at its pinned commit
+pip install -e .[dev]                     # also pytest and pytest-mock
+pip install -e "docs/htu-twin[twin]"      # optional: the HTU twin demo (see below)
 ```
+
+fbpic also needs pyFFTW (or MKL) for its CPU FFTs and an MPI library for `mpi4py`; neither is a
+pip dependency. If your system has neither, `pip install pyfftw mpich` provides both.
+
+`inversion_fbpic` is not on PyPI: `pyproject.toml` installs it from GitHub (the
+`Inversion-Semiconductor/inversion-genesis-mission` repository), pinned to the commit this package
+was tested against. To work on both at once, install a checkout of it
+after this package: `pip install -e <inversion-genesis-mission>/lpa/Simulation_FBPIC`.
 
 ## Quick start
 
@@ -124,8 +132,15 @@ pytest
 The HTU twin demo's tests are skipped unless the twin is installed; `docs/htu-twin/README.md`
 lists them.
 
+CI (`.github/workflows/python-ci.yml`) runs RadiaSoft's `python-ci` in the `radiasoft/python3`
+image, which runs `test.sh`: it installs pyFFTW and MPICH, the package with its `dev` extra and the
+twin demo without its `twin` extra, checks the formatting with `pykern fmt diff` (black), and runs
+`pytest`. Run `pykern fmt run lume_fbpic tests docs` to fix a formatting failure.
+
 ## Relationship to `inversion_fbpic`
 
-This package depends on `inversion_fbpic` (from the sibling
-[`Simulation_FBPIC`](../lpa/Simulation_FBPIC) directory) as an external dependency and does not
-modify or vendor that code.
+This package depends on `inversion_fbpic` (the `lpa/Simulation_FBPIC` directory of
+[inversion-genesis-mission](https://github.com/Inversion-Semiconductor/inversion-genesis-mission))
+as an external dependency and does not modify or vendor that code. It is pinned to one commit in
+`pyproject.toml` (and `docs/htu-twin/pyproject.toml`) because `lume_fbpic` follows its API: when
+moving the pin, run the tests and update this package to match.

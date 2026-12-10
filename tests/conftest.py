@@ -1,9 +1,9 @@
 """Shared fixtures for lume_fbpic tests.
 
-Minimal fixtures (small grid) -- mirrors the style of
-Simulation_FBPIC/tests/test_lib/conftest.py's minimal-kwargs fixtures. The `model` fixture uses `dummy_run=True`, so
-`set()` never runs a real simulation, and these tests never pay real fbpic execution cost
-unless they explicitly call `simulator.run()`.
+Minimal fixtures (small grid) -- mirrors the style of inversion-genesis-mission's
+lpa/Simulation_FBPIC/tests/test_lib/conftest.py minimal-kwargs fixtures. The `model` fixture
+uses `dummy_run=True`, so `set()` never runs a real simulation, and these tests never pay real
+fbpic execution cost unless they explicitly call `simulator.run()`.
 """
 
 from __future__ import annotations
@@ -14,10 +14,10 @@ from pathlib import Path
 
 # fbpic's numba kernels use every core by default, and threaded charge and current deposition adds
 # up in an order that depends on the thread count; one thread makes the runs repeat on any
-# machine. The environment variable covers a numba not imported yet. The root `pytest.ini` collects
-# every package, so another package's tests may have imported numba already; then the variable is
-# left alone, because numba raises `RuntimeError` for the tests of every package if it changes under
-# a started thread pool, and `set_num_threads()` limits the threads instead.
+# machine. The environment variable covers a numba not imported yet. When pytest collects these
+# tests with another package's, those may have imported numba already; then the variable is left
+# alone, because numba raises `RuntimeError` for the tests of every package if it changes under a
+# started thread pool, and `set_num_threads()` limits the threads instead.
 if "numba" not in sys.modules:
     os.environ["NUMBA_NUM_THREADS"] = "1"
 
@@ -25,7 +25,7 @@ import numba  # noqa: E402
 import pytest  # noqa: E402
 
 # This runs at import on purpose, and is not a fixture: see the comment above the environment
-# variable. It does make every package in a root `pytest.ini` run single-threaded, which costs
+# variable. It does make every package collected in the same session run single-threaded, which costs
 # only speed; a session-scoped fixture would not undo that before the session ends either.
 numba.set_num_threads(1)
 

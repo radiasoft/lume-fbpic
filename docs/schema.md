@@ -5,7 +5,7 @@ that make it a LUME model, and the archive that stores both with the results. Th
 a recipe for transcribing an fbpic script.
 
 The schema is defined by code; this page summarizes it. The field-by-field reference is in the
-docstrings of the `inversion_fbpic` config classes (`lpa/Simulation_FBPIC/inversion_fbpic/lib/`),
+docstrings of the `inversion_fbpic` config classes (`inversion_fbpic.lib`),
 and of `lume_fbpic.actions` and `lume_fbpic.archive`.
 
 ## 1. The config
@@ -74,7 +74,7 @@ results. `set()` applies the values and runs the simulation (`dummy_run=True` on
 | Action | Value | Unit |
 |---|---|---|
 | `make_stat_actions()`: `charge_pc`, `energy_mean_mev`, `energy_std_mev` | the run statistics | pC, MeV |
-| `make_descriptor_actions(uz_min=30, central_fraction=0.95)` | the 33-value moment descriptor `build_dataset.py` writes (`lpa/Simulation_FBPIC/inversion_fbpic/scripts/data_parsing/`): 3 momentum centroids, 21 covariances, 8 longitudinal `uz` features, the charge | per feature |
+| `make_descriptor_actions(uz_min=30, central_fraction=0.95)` | the 33-value moment descriptor `build_dataset.py` writes (`inversion_fbpic.scripts.data_parsing`): 3 momentum centroids, 21 covariances, 8 longitudinal `uz` features, the charge | per feature |
 | `FinalParticlesAction` | the particles, as an openPMD-beamphysics `ParticleGroup` | |
 
 Outputs are NaN (or None) before a run. An action's `unit`, when left out, is filled in by the
@@ -123,7 +123,7 @@ The examples in `docs/examples/` are worked transcriptions:
 |---|---|---|
 | `lwfa.py` | fbpic's `lwfa_script.py` | the simplest case; matching the run length and window |
 | `lwfa_injected_beam.py` | fbpic's `boosted_frame_script.py` | a boost, a formula density with ions, an injected bunch; checked against the original in every lab-frame dump |
-| `ionization_injection.py` | HTU's ionization-injection runscript (`runs/initial_sample`) | two gases, a dopant fraction, a LASY laser with Zernike actions |
+| `ionization_injection.py` | HTU's ionization-injection runscript (`lpa/Simulation_FBPIC/runs/initial_sample` in inversion-genesis-mission) | two gases, a dopant fraction, a LASY laser with Zernike actions |
 | `pwfa_gaussian.py` | none: a matched beam-driven case | Gaussian beams and their actions |
 | `pwfa_clara_febe.py` | Zhang et al., Plasma Phys. Control. Fusion 68, 045051 (2026) | a paper's tables as a config |
 

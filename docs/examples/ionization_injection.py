@@ -1,5 +1,6 @@
-"""lume_fbpic version of `runs/initial_sample/ionization_injection_runscript_00.py` and its
-template, `ionization_injection_template.py`: a boosted-frame ionization-injection LPA in a
+"""lume_fbpic version of inversion-genesis-mission's
+`lpa/Simulation_FBPIC/runs/initial_sample/ionization_injection_runscript_00.py` and its template,
+`ionization_injection_template.py`: a boosted-frame ionization-injection LPA in a
 helium/nitrogen gas jet, driven by an unaberrated (all Zernike coefficients 0) super-Gaussian
 LASY laser pulse (`LasyLaserPulse`), coarsened to run on a CPU.
 
@@ -83,7 +84,8 @@ LASER_NUM_POINTS = (300, 450)
 Z0_ANTENNA = 0.0
 T_START = 0.0
 # The runscript's production settings, which the constants above coarsen. POSIT: the
-# HYPERPARAMETERS of runs/initial_sample/ionization_injection_runscript_00.py.
+# HYPERPARAMETERS of inversion-genesis-mission's
+# lpa/Simulation_FBPIC/runs/initial_sample/ionization_injection_runscript_00.py.
 PRODUCTION = {
     "nz": 1500,
     "nr": 300,

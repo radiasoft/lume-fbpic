@@ -200,7 +200,16 @@ def main(argv: list[str] | None = None) -> None:
         serve_always=serve_always,
     )
     logging.getLogger(__name__).info("serving %d variables", len(config["variables"]))
-    _import_runner().Runner(model=served, config=config).run()
+    _import_runner().Runner(model=_accept_any_names(served), config=config).run()
+
+
+def _accept_any_names(model):
+    """Let `model.get()` take any iterable of names, such as the dict of supported variables, and
+    return `model`. lume-base >= 0.6.0 accepts only a list.
+    """
+    get = model.get
+    model.get = lambda names: get(list(names))
+    return model
 
 
 def _import_runner():

@@ -45,6 +45,8 @@ The displays in `phoebus/` are laid out for those PVs.
   archives. They hold the recorded 33 moment-descriptor values and no particles, so the twin gets a
   synthesized bunch from them. Each also holds its dataset record (run name, inputs, outputs and
   descriptor selection, as recorded) as `Parameters`, in `model.simulator.parameters`.
+- `sample_dataset.json`: that dataset, the script's default input; a copy of inversion-genesis-mission's
+  `lpa/Simulation_FBPIC/runs/initial_sample/sample_dataset/sample_dataset.json`.
 
 **`initial_sample_archives/`**
 
@@ -60,24 +62,27 @@ The displays in `phoebus/` are laid out for those PVs.
 
 ## Install
 
-You need Python 3.11 to 3.13, git, an MPI library (`fbpic` needs `mpi4py`) and a Phoebus 5.x build.
-Run these from the repository root:
+You need Python 3.11 to 3.13, git, an MPI library (`fbpic` needs `mpi4py`) and a Phoebus 5.x
+build. Run these from the repository root:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -e lpa/Simulation_FBPIC      # inversion_fbpic, with fbpic
-pip install -e lume-fbpic                # lume_fbpic
-pip install -e lume-fbpic/docs/htu-twin  # lume_fbpic_twin: the twin stage, selector and server
-pip install -e geecs-lume-twin           # the twin (htu), with Cheetah, lume-pva and p4p
+pip install -e .                          # lume_fbpic, with inversion_fbpic and fbpic
+pip install -e "docs/htu-twin[twin]"      # lume_fbpic_twin, and the twin (htu) with Cheetah, lume-pva and p4p
 ```
+
+`inversion_fbpic` and the twin (`geecs-lume-twin`) come from inversion-genesis-mission, pinned to
+one commit in the two `pyproject.toml` files. The displays also need the twin's `display`
+directory, which pip does not install: it is in a checkout of inversion-genesis-mission, at
+`geecs-lume-twin/display` (see "Open the display in Phoebus").
 
 The twin installs the `lume-pva` commit it pins (from GitHub), replacing any other `lume-pva` in the
 environment.
 
 To serve archives without the twin, install `lume_fbpic_twin` with its `serve` extra instead of
-`geecs-lume-twin`: `pip install -e "lume-fbpic/docs/htu-twin[serve]"` installs the same
-`lume-pva` commit the twin pins.
+`twin`: `pip install -e "docs/htu-twin[serve]"` installs the same `lume-pva` commit the twin
+pins.
 
 No EPICS installation is needed. The server is itself the EPICS server: `lume-pva` serves PV Access
 through `p4p`, and both `p4p` and `pcaspy` install from pip with the EPICS libraries built in.
@@ -89,7 +94,6 @@ as `pvget` (see "Check the PVs").
 From the repository root, with the environment active:
 
 ```bash
-cd lume-fbpic
 python docs/htu-twin/twin/initial_sample_archives.py   # writes docs/htu-twin/initial_sample_archives
 python -m lume_fbpic_twin.serve docs/htu-twin/initial_sample_archives --twin --synthesize-bunch
 ```
@@ -125,18 +129,19 @@ Expect `sim_0000`, `Idle` and the charge of `sim_0000`'s bunch. `HTU:SIM:STATUS`
 
 ### Open the display in Phoebus
 
-The displays are generated, not in the repository. Write them first, from the repository root:
+The displays are generated, not in the repository. Write them first, from the repository root,
+with `<inversion-genesis-mission>` a checkout of that repository:
 
 ```bash
-cd lume-fbpic/docs/htu-twin/phoebus
+cd docs/htu-twin/phoebus
 python generate_lpa_display.py
-python generate_linked_synoptic.py ../../../../geecs-lume-twin/display
+python generate_linked_synoptic.py <inversion-genesis-mission>/geecs-lume-twin/display
 ```
 
 Then start Phoebus from its product directory, with an absolute path to the display:
 
 ```bash
-java -jar target/product-<version>.jar -resource <repository>/lume-fbpic/docs/htu-twin/phoebus/htu_synoptic_lpa.bob
+java -jar target/product-<version>.jar -resource <repository>/docs/htu-twin/phoebus/htu_synoptic_lpa.bob
 ```
 
 Start the server first, and restart Phoebus after a server restart. Phoebus restores its last
@@ -176,10 +181,9 @@ python docs/htu-twin/twin/lpa_to_twin.py run.h5
 
 ## Tests
 
-The demo's tests are in `lume-fbpic/tests/`, with the package's; run `pytest` from `lume-fbpic`.
-Those that need the twin (`htu`) or `lume-pva` are skipped without them, and CI
-(`.github/workflows/pytest.yml`) installs `lume_fbpic_twin` but not geecs-lume-twin, torch or
-`lume-pva`, so these run only locally, in an environment with the twin installed:
+The demo's tests are in `tests/`, with the package's; run `pytest` from the repository root.
+Those that need the twin (`htu`) or `lume-pva` are skipped without them, so these run only in an
+environment with the twin installed (`docs/htu-twin[twin]`):
 
 - `tests/test_twin.py` (needs `htu` and `lume-pva`)
 - `tests/test_twin_helpers.py` (`twin_stage` imports torch)
@@ -188,7 +192,7 @@ Those that need the twin (`htu`) or `lume-pva` are skipped without them, and CI
 - the drift comparison in `tests/test_bunch_frame.py` (needs the twin's tracking code)
 
 Run them before merging a change to the twin stage, the server or the displays. geecs-lume-twin's
-own tests are not collected by the repository's `pytest.ini` either; run them from that package.
+own tests are in inversion-genesis-mission; run them there.
 
 ## Limits
 
@@ -197,4 +201,3 @@ own tests are not collected by the repository's `pytest.ini` either; run them fr
 - Served values are recorded results; nothing re-runs the simulation when an input changes.
 - The twin's magnets keep the settings they have for a 100 MeV beam, so a bunch of very different
   energy or large energy spread is mostly lost. The demo shows the hand-off, not matched optics.
-- `lume-pva` currently runs against `lume-base` 0.5.0, although it declares `>= 0.6.0`.

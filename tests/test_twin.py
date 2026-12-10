@@ -1,6 +1,6 @@
 """Tests for `lume_fbpic_twin.twin_stage.TwinStage` against the real HTU twin.
 
-Need `htu` (geecs-lume-twin) importable, for example with `PYTHONPATH` pointing at its checkout;
+Need `htu` (geecs-lume-twin) importable, for example from `pip install -e "docs/htu-twin[twin]"`;
 they are skipped otherwise. The twin builds slowly (about a second), so one is shared per module.
 """
 
@@ -41,9 +41,8 @@ from beamphysics import ParticleGroup
 def float32_default_dtype():
     """Build and track the twin with torch's float32 default, which its variables expect.
 
-    The root `pytest.ini` collects every package in one process, and xopt (imported by
-    lpa/Exploration_FBPIC) sets the default to float64 at import, so the twin's images would
-    otherwise fail its own float32 validation. The previous default is restored afterwards.
+    Another package's tests in the same pytest process may change the default: xopt, for one,
+    sets it to float64 at import. The twin's images would then fail its own float32 validation. The previous default is restored afterwards.
     """
     previous = torch.get_default_dtype()
     torch.set_default_dtype(torch.float32)

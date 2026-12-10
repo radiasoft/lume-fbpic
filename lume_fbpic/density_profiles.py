@@ -24,8 +24,9 @@ class GeneralizedGaussianProfile(_DensityProfile):
     `inversion_fbpic.density_profiles.downramp_injection.build_generalized_gaussian_profile`.
     `beta=2` is a standard Gaussian; `beta<2` is more sharply peaked with heavier
     tails, `beta>2` is flatter near the peak with a steeper falloff. This is the shape
-    `runs/initial_sample/ionization_injection_template.py` uses for its He/N gas-jet
-    target.
+    inversion-genesis-mission's
+    `lpa/Simulation_FBPIC/runs/initial_sample/ionization_injection_template.py` uses for its
+    He/N gas-jet target.
 
     `get_z_extent()` reports the symmetric span `z0 +/- z_extent_alphas * alpha`;
     `z_extent_alphas` defaults to 2.8, the constant `ionization_injection_template.py` uses for
@@ -49,8 +50,9 @@ class GeneralizedGaussianProfile(_DensityProfile):
     z0: float = attrs.field(converter=float)
     alpha: float = attrs.field(converter=float, validator=attrs.validators.gt(0.0))
     beta: float = attrs.field(converter=float, validator=attrs.validators.gt(0.0))
-    # POSIT: the 2.8 alpha-widths of runs/initial_sample/ionization_injection_template.py's
-    # interaction length (also in inversion_fbpic's htu_comparison_scans_plotter.py), a literal
+    # POSIT: the 2.8 alpha-widths of inversion-genesis-mission's
+    # lpa/Simulation_FBPIC/runs/initial_sample/ionization_injection_template.py's interaction
+    # length (also in inversion_fbpic's htu_comparison_scans_plotter.py), a literal
     # in scripts, not a constant that can be imported.
     z_extent_alphas: float = attrs.field(
         default=2.8, converter=float, validator=attrs.validators.gt(0.0)

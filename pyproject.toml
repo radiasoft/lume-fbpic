@@ -6,11 +6,22 @@ build-backend = "setuptools.build_meta"
 name = "lume-fbpic"
 version = "0.1.0"
 description = "LUMEModel implementation wrapping inversion_fbpic for virtual accelerators."
+authors = [
+    { name = "RadiaSoft LLC", email = "pip@radiasoft.net" },
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 readme = "README.md"
 requires-python = ">=3.11"
+# inversion_fbpic is not on PyPI. It is pinned to the inversion-genesis-mission commit this package
+# was built and tested against: lume-fbpic depends on its API, so moving the pin may need changes here.
 dependencies = [
     "lume-base>=0.5.0",  # the oldest tested; the code uses lume.actions and lume.staged_model
-    "inversion_fbpic",
+    "inversion_fbpic @ git+https://github.com/Inversion-Semiconductor/inversion-genesis-mission@3f03f5ab5abe611a4e3ed1883c0126efa12fe44c#subdirectory=lpa/Simulation_FBPIC",
     "attrs>=23.2",
     "numpy",
     "scipy",
@@ -21,6 +32,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-mock"]
+
+[project.urls]
+Homepage = "https://github.com/radiasoft/lume-fbpic"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

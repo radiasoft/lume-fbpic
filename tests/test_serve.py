@@ -160,6 +160,16 @@ def test_the_selector_is_served_read_write(full_model):
     )  # an LPA input: read-only
 
 
+def test_the_served_model_gets_any_iterable_of_names(full_model):
+    from lume_fbpic_twin.archive_selector import ArchiveSelector
+
+    selector = serve._accept_any_names(ArchiveSelector({"a": full_model}))
+
+    values = selector.get(selector.supported_variables)
+
+    assert set(values) == set(selector.supported_variables)
+
+
 def test_the_twin_prefix_is_the_twins_own():
     config_tool = pytest.importorskip("htu.config_tool")
 

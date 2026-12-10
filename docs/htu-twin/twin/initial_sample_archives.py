@@ -1,6 +1,8 @@
 """Build lume-fbpic archives from the `runs/initial_sample` sample dataset.
 
-`sample_dataset.json` holds seven ionization-injection runs (`sim_0000` to `sim_0006`), each as
+`sample_dataset.json`, beside this script, is a copy of inversion-genesis-mission's
+`lpa/Simulation_FBPIC/runs/initial_sample/sample_dataset/sample_dataset.json` (at `3f03f5a`, the
+commit `inversion_fbpic` is pinned to). It holds seven ionization-injection runs (`sim_0000` to `sim_0006`), each as
 24 physical inputs and the 33 moment-descriptor outputs. For every run this writes
 `<output dir>/<run>.h5`, a `LUMEFBPICModel` archive (`LUMEFBPICModel.archive()`) with
 
@@ -16,7 +18,8 @@
 so it can be served with `python -m lume_fbpic_twin.serve`.
 
 `build_model()` is the configuration the dataset's runs were made with: `sim_0000` of
-`runs/initial_sample/ionization_injection_runscript_00.py` and its template as they were when the
+inversion-genesis-mission's `lpa/Simulation_FBPIC/runs/initial_sample/ionization_injection_runscript_00.py`
+and its template as they were when the
 dataset was written (inversion-genesis-mission #14, `5dfff13`), on that runscript's production
 hyperparameters. Both files have changed since, so this script holds its own copy rather than
 following them or `docs/examples/ionization_injection.py`.
@@ -42,7 +45,8 @@ These are RECONSTRUCTED archives, not the runs themselves:
    baseline, which equals `sim_0000`. Any other input that differs raises an error rather than
    being dropped silently; the dataset's runs vary only five of the 24 inputs.
 
-Usage: `python initial_sample_archives.py [sample_dataset.json] [output dir]`. The output directory
+Usage: `python initial_sample_archives.py [sample_dataset.json] [output dir]`. The dataset defaults
+to the copy beside this script (`DEFAULT_DATASET`), and the output directory
 defaults to `docs/htu-twin/initial_sample_archives` (`DEFAULT_OUTPUT_DIR`), wherever the script is
 run from.
 """
@@ -80,10 +84,7 @@ from inversion_fbpic.lib.datapoint import Parameters
 from inversion_fbpic.lib.laser import LasyLaserPulse
 from inversion_fbpic.lib.simulation import SimulationHyperparameters
 
-DEFAULT_DATASET = (
-    Path(__file__).resolve().parents[4]
-    / "lpa/Simulation_FBPIC/runs/initial_sample/sample_dataset/sample_dataset.json"
-)
+DEFAULT_DATASET = Path(__file__).resolve().parent / "sample_dataset.json"
 # Where the archives are written by default: beside the twin demo, their only user
 DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "initial_sample_archives"
 

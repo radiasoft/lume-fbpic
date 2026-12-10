@@ -7,12 +7,12 @@ name = "lume-fbpic-twin"
 version = "0.1.0"
 description = "The HTU transport twin (geecs-lume-twin) fed by lume-fbpic: the twin stage, the archive selector and the PV server."
 requires-python = ">=3.11"
-# lume_fbpic is ../.. (pip install -e lume-fbpic) and inversion_fbpic is ../../../lpa/Simulation_FBPIC;
-# neither is on PyPI. The twin itself, `htu`, is ../../../geecs-lume-twin, which is not on PyPI
-# either: install it to use `twin_stage`.
+# lume_fbpic is ../.. (pip install -e .), not on PyPI. inversion_fbpic and the twin itself, `htu`
+# (geecs-lume-twin, in the `twin` extra), are not on PyPI either: both are pinned to the same
+# inversion-genesis-mission commit as inversion_fbpic in ../../pyproject.toml. Keep them in step.
 dependencies = [
     "lume-fbpic",
-    "inversion_fbpic",
+    "inversion_fbpic @ git+https://github.com/Inversion-Semiconductor/inversion-genesis-mission@3f03f5ab5abe611a4e3ed1883c0126efa12fe44c#subdirectory=lpa/Simulation_FBPIC",
     "lume-base>=0.5.0",
     "numpy",
     "scipy",
@@ -20,14 +20,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# For `lume_fbpic_twin.twin_stage` (and `serve --twin`), besides `htu`. Keep the Cheetah version in
-# sync with the one pinned in ../../../geecs-lume-twin/pyproject.toml.
+# For `lume_fbpic_twin.twin_stage` (and `serve --twin`). Keep the Cheetah version in sync with the
+# one pinned in geecs-lume-twin's pyproject.toml at that commit.
 twin = [
+    "geecs-lume-twin @ git+https://github.com/Inversion-Semiconductor/inversion-genesis-mission@3f03f5ab5abe611a4e3ed1883c0126efa12fe44c#subdirectory=geecs-lume-twin",
     "torch",
     "cheetah-accelerator==0.8.4",
 ]
 # For `lume_fbpic_twin.serve`. lume-pva is not on PyPI. Keep this commit in sync with the lume-pva
-# pinned in ../../../geecs-lume-twin/pyproject.toml, or the two installs replace each other's.
+# pinned in geecs-lume-twin's pyproject.toml, or the two installs replace each other's.
 serve = [
     "lume-pva @ git+https://github.com/lume-science/lume-pva@ffd974c1be8d491b7bae9c38fdd190f92417fe2f",
 ]

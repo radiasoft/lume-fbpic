@@ -18,11 +18,12 @@ See `../README.md` (`python -m lume_fbpic_twin.serve --twin`).
 ## Generate the displays
 
 The two `.bob` files are generated, and git ignores them, so write them before opening Phoebus.
-From this directory:
+From this directory, with `<inversion-genesis-mission>` a checkout of that repository (pip does
+not install the twin's displays):
 
 ```bash
 python generate_lpa_display.py
-python generate_linked_synoptic.py ../../../../geecs-lume-twin/display
+python generate_linked_synoptic.py <inversion-genesis-mission>/geecs-lume-twin/display
 ```
 
 The second reads the twin's own `htu_synoptic.bob` in that directory and leaves the twin's files
@@ -48,9 +49,10 @@ session, so older windows may open too; use the one with the LPA strip along its
   seconds.
 - **`SRC` element:** opens `lpa_bunch.bob`.
 - **Other elements:** the twin's own control and camera displays, found through the `TWIN_DISPLAYS`
-  macro. It defaults to the twin's `display` directory, written relative to `htu_synoptic_lpa.bob`
-  when the twin is in the same repository (as it is here), so the file works on any clone. To use
-  another directory, set the macro when opening the display, with a `file:` URL (a plain path takes
+  macro. It defaults to the twin's `display` directory: relative to `htu_synoptic_lpa.bob` when the twin
+  is in the same repository, and otherwise (as here, with the twin in inversion-genesis-mission)
+  the absolute path given to `generate_linked_synoptic.py`, so regenerate the file on each
+  machine. To use another directory, set the macro when opening the display, with a `file:` URL (a plain path takes
   the `?` as part of the file name): `-resource "file:<this directory>/htu_synoptic_lpa.bob?TWIN_DISPLAYS=<twin display directory>"`.
   Both `<...>` are absolute paths.
 

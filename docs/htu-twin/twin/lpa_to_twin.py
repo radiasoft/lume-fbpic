@@ -13,8 +13,8 @@ screen; the 5.2 cm to the first magnet is the twin's own `SrcToPMQ1` drift) rela
 simulation's `z` is not known, so no drift is applied unless you give one:
 `--plasma-exit-z <metres>` drifts the bunch from its mean `z` to that lab-frame plane first.
 
-The twin needs `htu` (`geecs-lume-twin` in this repository) importable, for example
-`PYTHONPATH=<repository>/geecs-lume-twin python lpa_to_twin.py <archive.h5>`. Its magnets keep
+The twin needs `htu` (`geecs-lume-twin`, from inversion-genesis-mission) importable: install it
+with `pip install -e "docs/htu-twin[twin]"` from the repository root. Its magnets keep
 the settings they have for a 100 MeV beam, so a bunch of very different energy or large energy
 spread is mostly lost; this shows the hand-off, not a matched optics.
 """
