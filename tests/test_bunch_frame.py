@@ -1,6 +1,11 @@
 """Tests for `lume_fbpic_twin.bunch_frame`: the bunch frame and its ballistic drift. They need
 neither `htu`, `lume-pva` nor torch, so they run wherever `lume_fbpic_twin` is installed; the
-comparison with Cheetah's drift is skipped without torch and Cheetah."""
+comparison with Cheetah's drift is skipped without torch and Cheetah.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

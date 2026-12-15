@@ -1,5 +1,9 @@
 """Helpers of the archive tests: archive a simulator alone, load one back, read the recorded
 outputs of an archive, and a user's action class defined outside `lume_fbpic.actions`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

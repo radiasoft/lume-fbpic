@@ -1,4 +1,9 @@
-"""Tests for how an archive stores the config: native HDF5, no paths, input files by basename."""
+"""Tests for how an archive stores the config: native HDF5, no paths, input files by basename.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

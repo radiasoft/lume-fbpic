@@ -26,6 +26,10 @@ The PVs are the synoptic's own, `pva://HTU:SIM:...`.
 Run `python generate_linked_synoptic.py <twin display dir> [output.bob]` again whenever the twin's
 synoptic changes; do not edit the copy by hand. The twin's `display` directory is the one that
 holds `htu_synoptic.bob`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

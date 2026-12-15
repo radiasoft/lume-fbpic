@@ -46,6 +46,10 @@ charge in the table are computed from the dumps with the cut.
 plots the run when it ends and `--plot-only DIR` plots an earlier run from its dumps: the
 witness's size, energy, spread, charge and emittance along the run, and snapshots of the beam
 density and the wakefield.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

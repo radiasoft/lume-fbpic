@@ -5,6 +5,10 @@ external fields), runs it, and owns the lifecycle (`configure()`, `run()`, `rese
 (`final_particles` and `stats`, read back from fbpic's openPMD output with `lume_fbpic.utils`, and
 their `moment_descriptor()`), and the state of a simulator loaded from an archive (its recorded
 outputs and input files). Archives are written and read by `lume_fbpic.archive`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

@@ -12,6 +12,10 @@ a simulator or a model for real instead of mocking the run.
 All run on the CPU (`use_cuda=False`), whatever the machine has, so that they behave the same
 everywhere; `on_cpu()` does the same for a model built by an example, whose default is a GPU when
 there is one.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

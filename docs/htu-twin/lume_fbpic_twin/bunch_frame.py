@@ -6,6 +6,10 @@ fbpic writes lab-frame snapshots (every particle at one `t`, spread in `z`); Che
 in. The move is the ballistic one of `ParticleGroup.drift_to_z()`: each particle travels in a
 straight line at its own velocity, without fields, space charge or scattering. A particle ahead
 of the bunch's centre arrives first, with a negative `t`, as in Cheetah.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

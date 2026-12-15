@@ -17,6 +17,10 @@ The twin needs `htu` (`geecs-lume-twin`, from inversion-genesis-mission) importa
 with `pip install -e "docs/htu-twin[twin]"` from the repository root. Its magnets keep
 the settings they have for a 100 MeV beam, so a bunch of very different energy or large energy
 spread is mostly lost; this shows the hand-off, not a matched optics.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

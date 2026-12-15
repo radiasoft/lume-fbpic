@@ -4,6 +4,10 @@ Minimal fixtures (small grid) -- mirrors the style of inversion-genesis-mission'
 lpa/Simulation_FBPIC/tests/test_lib/conftest.py minimal-kwargs fixtures. The `model` fixture
 uses `dummy_run=True`, so `set()` never runs a real simulation, and these tests never pay real
 fbpic execution cost unless they explicitly call `simulator.run()`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

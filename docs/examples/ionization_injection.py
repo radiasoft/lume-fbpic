@@ -31,6 +31,10 @@ electrons with these parameters.
 The template also attaches `Parameters` and a `MomentDescriptorDiagnostic` to its `Simulation`
 and writes them to `results/`. Here the moment descriptor is the model's `descriptor_*`
 actions.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

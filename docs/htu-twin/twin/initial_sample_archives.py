@@ -49,6 +49,10 @@ Usage: `python initial_sample_archives.py [sample_dataset.json] [output dir]`. T
 to the copy beside this script (`DEFAULT_DATASET`), and the output directory
 defaults to `docs/htu-twin/initial_sample_archives` (`DEFAULT_OUTPUT_DIR`), wherever the script is
 run from.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

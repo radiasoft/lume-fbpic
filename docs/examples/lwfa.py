@@ -19,6 +19,10 @@ Substitutions made in the conversion:
 After the run, the model is archived with its final particles as `lwfa.h5` and loaded back. The
 archive holds the config, the actions and the bunch, and serves as it is:
 `python -m lume_fbpic_twin.serve lwfa.h5` (the package in `docs/htu-twin`).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

@@ -6,4 +6,8 @@
   lume_fbpic_twin.serve`).
 
 The modules are not imported here: `twin_stage` needs `htu` and torch, `serve` lume-pva.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """

@@ -24,6 +24,10 @@ An archive is one HDF5 file (or group). It holds:
   be any importable one, lume-fbpic's own or a user's.
 
 The time-series diagnostics fbpic writes under `diags/` are never archived (they stay on disk).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

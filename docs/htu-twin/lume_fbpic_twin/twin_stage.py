@@ -36,6 +36,10 @@ The twin's `Source_*` PVs are then set to the bunch's moments (`beam_moments`), 
 was injected, and they are read-only: the LPA is the twin's source, and the only way to change it
 is through the LPA model. Until a bunch has been injected the twin still tracks the default source
 beam it was built with. `TwinStage.reset()` restores that beam.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations
