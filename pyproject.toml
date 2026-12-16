@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "LUMEModel implementation wrapping inversion_fbpic for virtual accelerators."
 authors = [
     { name = "RadiaSoft LLC", email = "pip@radiasoft.net" },
+    { name = "Inversion Semiconductor Inc." },
 ]
 classifiers = [
     "Intended Audience :: Science/Research",
