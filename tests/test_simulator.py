@@ -1,5 +1,10 @@
 """Tests for FBPICSimulator's config/lifecycle/archive paths, and a few short real fbpic runs
-(`short_runs`)."""
+(`short_runs`).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

@@ -13,6 +13,10 @@ when the selection does. Variables that set an input (laser energy, ...) go to t
 A run that holds no final particles -- an archive of a reconstructed run -- has none to hand on. With
 `synthetic_bunch_particles=N` the selector builds an approximate bunch from that run's recorded moment
 descriptor instead, and keeps it until the descriptor values change.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

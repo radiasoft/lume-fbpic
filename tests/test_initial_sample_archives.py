@@ -1,4 +1,9 @@
-"""Tests for `docs/htu-twin/twin/initial_sample_archives.py` on the repository's real dataset."""
+"""Tests for `docs/htu-twin/twin/initial_sample_archives.py` on the repository's real dataset.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

@@ -2,6 +2,10 @@
 
 Need `htu` (geecs-lume-twin) importable, for example from `pip install -e "docs/htu-twin[twin]"`;
 they are skipped otherwise. The twin builds slowly (about a second), so one is shared per module.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

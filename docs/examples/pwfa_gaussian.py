@@ -97,6 +97,10 @@ Checks, on those runs:
   against -17.9 GV/m, and the driver's energy loss within 0.3%. The witness's emittance, 14.6
   against 15.0 mm mrad, differs from the start (its particles are drawn from a different random
   sequence) and is kept unchanged in both.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

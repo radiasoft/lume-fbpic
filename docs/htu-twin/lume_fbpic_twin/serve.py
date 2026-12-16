@@ -39,6 +39,10 @@ variances and main correlations, not its tails. The served descriptor values sta
 
 Needs `lume-pva` (the `serve` extra of this package); it is imported only when serving, after the
 arguments have been checked.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

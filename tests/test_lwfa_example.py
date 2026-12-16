@@ -1,4 +1,9 @@
-"""The LWFA example, `docs/examples/lwfa.py`."""
+"""The LWFA example, `docs/examples/lwfa.py`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

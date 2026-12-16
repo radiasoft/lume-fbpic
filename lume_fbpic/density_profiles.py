@@ -6,6 +6,10 @@ atom density of a profile (`atom_density()`, `nominal_density()`).
 what package defines the subclass -- so a new density-profile shape can be added here,
 composing on top of `inversion_fbpic` exactly like the rest of `lume_fbpic`, without
 modifying it.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

@@ -5,6 +5,10 @@ An action list for an `FBPICSimulator` shaped like `demo_downramp_simulation`: o
 downramp). Hardcoded to that shape; `docs/examples/lwfa.py` and `ionization_injection.py` show lists
 built for other shapes from the same building-block action classes (`lume_fbpic.actions`). A test
 helper: the fixtures in `conftest.py` use this set.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

@@ -4,6 +4,10 @@ statistics of a run's bunch. Also `evolve_laser()`, used by both `simulator` and
 fbpic and `inversion_fbpic` hold a particle's momentum normalized, `u = gamma * beta`, and its
 weight as a number of electrons; a `ParticleGroup` holds the momentum in eV/c and the weight in
 coulombs. `particle_group()` and `normalized_phase_space()` convert between the two.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

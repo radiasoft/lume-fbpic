@@ -1,5 +1,10 @@
 """The openPMD dumps of a PWFA run (an `FBPICSimulator` with `driver` and `witness` beams), read
-for the plots of the PWFA examples (`pwfa_gaussian.py`, `pwfa_clara_febe.py`)."""
+for the plots of the PWFA examples (`pwfa_gaussian.py`, `pwfa_clara_febe.py`).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

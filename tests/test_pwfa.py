@@ -1,5 +1,10 @@
 """Tests for beam-driven (PWFA) runs on `FBPICSimulator`: their actions and archives, short real
-runs, the plasma profile of the CLARA example, and the two PWFA examples."""
+runs, the plasma profile of the CLARA example, and the two PWFA examples.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

@@ -1,6 +1,11 @@
 """Tests for the HTU-twin helpers in `lume_fbpic_twin.twin_stage`: bunch moments and the
 plasma-exit plane. They need neither `htu` nor `lume-pva`, but `twin_stage` imports torch, so they
-are skipped without it. The bunch-frame tests are in `test_bunch_frame.py`."""
+are skipped without it. The bunch-frame tests are in `test_bunch_frame.py`.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

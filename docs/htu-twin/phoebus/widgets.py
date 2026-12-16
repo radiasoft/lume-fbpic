@@ -1,5 +1,10 @@
 """Phoebus display widgets as ElementTree elements, for the generators in this directory
-(`generate_lpa_display.py`, `generate_linked_synoptic.py`)."""
+(`generate_lpa_display.py`, `generate_linked_synoptic.py`).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
 
 from __future__ import annotations
 

@@ -48,6 +48,10 @@ every stage:
 (macroparticles with `uz >= 0`, charge, mean kinetic energy and its spread in MeV.) The bunch
 gains energy over the first half of the plasma, then dephases and is decelerated, and part of it
 falls out of the `uz >= 0` selection: the original's physics, not the conversion's.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

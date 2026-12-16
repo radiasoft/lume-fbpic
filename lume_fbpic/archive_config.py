@@ -19,6 +19,10 @@ config can hold two kinds of path, and neither goes into the archive as a path:
 The configs are written and read through an in-memory HDF5 file: the library makes a path relative
 to the file it writes into and resolves one against the file it reads from, and neither is wanted
 here.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

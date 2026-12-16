@@ -4,6 +4,10 @@ An action on a config field takes the unit tagged in brackets in that field's do
 (`config_unit()`); a statistic of `stats` its entry in `STAT_UNITS`; a moment-descriptor feature
 its entry in `lume_fbpic.descriptor.features()`. Every unit is a symbol `beamphysics` knows
 (`is_unit()`).
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

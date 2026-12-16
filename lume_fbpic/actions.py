@@ -9,6 +9,10 @@ The `unit` of an action can be left out. `LUMEFBPICModel` then fills it in with
 `default_unit()`, from `lume_fbpic.units`: for an action on a config field, the unit tagged in
 brackets in that field's documentation (`[m]`, `[J]`, `[m^-3]`, ...), and for a statistic its entry
 in `STAT_UNITS`. A unit given explicitly, `None` included, is kept.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

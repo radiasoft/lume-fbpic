@@ -3,6 +3,10 @@
 The features are `inversion_fbpic.utils.distributions.compute_moment_descriptor()`'s, in its spline
 mode, of the particles a selection keeps: `uz >= uz_min`, then the central `central_fraction` on
 each of the six phase-space axes (`select()`). `features()` names them, with their units.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations

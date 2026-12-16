@@ -12,6 +12,10 @@ A button opens `htu_synoptic_lpa.bob`, the twin's synoptic with the LPA tied in,
 The descriptor's PV names come from `lume_fbpic.descriptor` and the prefix
 `make_descriptor_actions()` gives them, so the display follows the code. Run `python generate_lpa_display.py [output.bob]` to regenerate it; do not edit the `.bob`
 by hand.
+
+:copyright: Copyright (c) 2026 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2026 Inversion Semiconductor Inc.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
 
 from __future__ import annotations
